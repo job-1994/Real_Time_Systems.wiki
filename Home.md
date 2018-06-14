@@ -1,7 +1,7 @@
 Welcome to the Real_Time_Systems wiki!
 
 # Project Description
-This project looked at L1 and L2 cache, and its effect on the timings of reading and writing to Register and Memory on the processor present in the Zybo board. Several combinations of these were used to identify timing bottlenecks. As a subpart, the difference between 8-, 16- and 32-bit operations was also observed.
+This project was aimed at investigating L1 and L2 cache, and its effect on the timings of reading and writing to Register and Memory on the processor present in the Zybo board. Several combinations of these were used to identify timing bottlenecks. As a subpart, the difference between 8-, 16- and 32-bit operations was also observed.
 
 # Implementation
 The implementation was done using the Vivado SDK, implementing C code, which was uploaded to the boards processor. In the code, the `Xil_Cache` library was used to enable and disable different parts of the cache. The L1 cache is split into Data (D) and Instruction (I) Cache, whereas the L2 cache is separate from processor core. The combinations tested where as follows:
@@ -32,8 +32,23 @@ The first results to be discussed are the explicit data, showing the progression
 
 ![](https://github.com/job-1994/Real_Time_Systems/blob/master/RAM1-Enabled.png)
 
+The graph shows the rapid decline after the first iteration of the operations. This was a test on 8-bit R/W on the RAM1 location. The clock time for the write operation on the base address goes to 50 clock cycles after the first iteration, and stays there . The other operations show a slightly higher, and more irregular line, indicating that the process for writing to a random address, or reading from either cases is somewhat more volatile than the simple write operation. 
+
+This graph is a trend which holds true for all memory/register regions, as long as they are in the configuration which enables all caches.
+
+The opposite spectrum is shown in the graph below, in which the same memory block was tested, with the same bit size message, however all cache was disabled, effectively forcing the core of the processor straight to address in the entire memory block. As is to be expected, not only does the timings vary a bit more, they are also on average much higher than the previous graph. Another feature worth noting is that the clocks do not improve significantly from the start. This trend again holds true for all memory/register regions in the same cache configuration. 
 ![](https://github.com/job-1994/Real_Time_Systems/blob/master/RAM1-Disabled.png)
 
+The L2 cache was shown to have little effect on the timings within the processor, for example, the table below shows the average, max and min timings 
+
+
+To dissect the effect of the L2 cache on timings, the L1 cache was enabled, and the L2 cache was turned on and off. The results are shown in the table below:
+
+| RAM1 8-bit    | D&I&L2 Enabled| D&I Enabled - L2 Disabled|
+| ------------- |:-------------:| -----:|
+| Average       | 58  | 56   |
+| Maximum       | 266 |  156 |
+| Minimum       | 54  |  54  |
 
 #Discussion
 
