@@ -27,7 +27,7 @@ Before every test run, all caches were cleared, to remove any prior knowledge. T
 
 The only thing done in vivado design suite was to add the zynq processor to a block design, run the automate wiring process, and then connect the clock generator to the processor. This was then used to create a HDL-wrapper, for use in the SDK as the bitstream.
 
-#Results
+# Results
 The first results to be discussed are the explicit data, showing the progression of timing values after 100 iterations of Read and Write operations.
 
 ![](https://github.com/job-1994/Real_Time_Systems/blob/master/RAM1-Enabled.png)
@@ -60,6 +60,6 @@ As can be seen, the average clock cycles were 2 less when the L2 cache was disab
 
 As can be seen, there is an almost doubling effect of the time taken to read from the address when the L2 Cache is disabled. This pattern holds true for all random address writing to register addresses.
 
-#Discussion
+# Discussion
 
 The intention was to also access flash memory, of which there was a 4kB section present in the processor, however to acces any flash memory, the `XFlash` C object had to be initialized using the `XFlash_Initialize` function. This function is supposed to return an integer, which corresponds to either a successful instantiation, or an error code for diagnostics. The code however simply got stuck on the command, and did not proceed to deliver any diagnostic information. This is therefore something to be implemented in the future.
