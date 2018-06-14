@@ -78,9 +78,12 @@ For analysis of these methods, the cache configuration in which all levels are a
 Counter intuitively, the 32-bit message transaction operated at the lowest clock cycle count per operation in all three categories. For all the data, this order does not necessarily hold true, however it is noticeable that the values across all message sizes stay within a close range of each other.
 
 ## Memory vs Registers
-Once more, the data used for this analysis is under the cache configuration of all cache engaged. The consensus across the data is that the memory took fewer clock cycles than the register. 
+Once more, the data used for this analysis is under the cache configuration of all cache engaged. The consensus across the base address data is that the memory took fewer clock cycles than the register, as shown in the figure below.
 
 ![](https://github.com/job-1994/Real_Time_Systems/blob/master/memvsreg.png)
+
+For the written data to random addresses, the time taken is the same between memory and registers. The reading from random addresses had a strange trend, in which the memory addresses for RAM1 and DDR were faster than the SD and DMA register addresses, however the RAM0 addresses performed slower than the register addresses, as shown above.
+
 
 # Discussion
 
