@@ -88,5 +88,7 @@ For the written data to random addresses, the time taken is the same between mem
 
 
 # Discussion
+The conclusions that can be drawn are that the 
+
 
 The intention was to also access flash memory, of which there was a 4kB section present in the processor, however to acces any flash memory, the `XFlash` C object had to be initialized using the `XFlash_Initialize` function. This function is supposed to return an integer, which corresponds to either a successful instantiation, or an error code for diagnostics. The code however simply got stuck on the command, and did not proceed to deliver any diagnostic information. This is therefore something to be implemented in the future.
