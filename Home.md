@@ -17,4 +17,24 @@ For each of these, the Write and Read operations were performed for 8-, 16- and 
 * DDR (Memory)
 * DMA (Register)
 * SD (Register)
-These operations were evaluated on the clock cycles taken to complete the operations. These were measured using the 'XTime' Library. 
+These operations were evaluated on the clock cycles taken to complete the operations. These were measured using the `XTime` Library. 
+
+After the code was tested, it was fairly obvious that accessing the same address would cause the configurations in which the cache was enabled to be able to react to the operations within the first cycle. Therefore a random number generator was used to generate random address locations to access for Read/Write operations. These would then be compared to the base address timing data. 
+
+For all configurations the tests were run for 100 repetitions, the resulting data collected was the average clocks taken to complete the operations, as well as the max and min. For the RAM1 (Memory) and DMA (Register) locations the data for each run was collected, to show the effect of the levels of cache over time.  
+
+Before every test run, all caches were cleared, to remove any prior knowledge. Testing showed that accessing the RAM0 memory location proved troublesome, as it contained operations for communication. This section was therefore tested separately from the others, as it interfered with the processes needed. Other considerations made were specific to accessing the DMA driver registers, namely that when attempting to write 16, or 32-bit numbers, the address intended for reading or writing had to be a multiple of 2 and 4 respectively. Otherwise the operation would timeout.
+
+The only thing done in vivado design suite was to add the zynq processor to a block design, run the automate wiring process, and then connect the clock generator to the processor. This was then used to create a HDL-wrapper, for use in the SDK as the bitstream.
+
+#Results
+The first results to be discussed are the explicit data, showing the progression of timing values after 100 iterations of Read and Write operations.
+
+![](https://github.com/job-1994/Real_Time_Systems/blob/master/RAM1-Enabled.png)
+
+![](https://github.com/job-1994/Real_Time_Systems/blob/master/RAM1-Disabled.png)
+
+
+#Discussion
+
+The intention was to also access flash memory, of which there was a 4kB section present in the processor, however to acces any flash memory, the `XFlash` C object had to be initialized using the `XFlash_Initialize` function. This function is supposed to return an integer, which corresponds to either a successful instantiation, or an error code for diagnostics. The code however simply got stuck on the command, and did not proceed to deliver any diagnostic information. This is therefore something to be implemented in the future.
