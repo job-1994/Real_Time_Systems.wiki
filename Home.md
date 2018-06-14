@@ -44,11 +44,21 @@ The L2 cache was shown to have little effect on the timings within the processor
 
 To dissect the effect of the L2 cache on timings, the L1 cache was enabled, and the L2 cache was turned on and off. The results are shown in the table below:
 
-| RAM1 8-bit    | D&I&L2 Enabled| D&I Enabled - L2 Disabled|
-| ------------- |:-------------:| -----:|
+| RAM1 8-bit Read BaseAddress    | D&I&L2 Enabled| D&I Enabled - L2 Disabled|
+| :------------- |:-------------:| :-----:|
 | Average       | 58  | 56   |
 | Maximum       | 266 |  156 |
 | Minimum       | 54  |  54  |
+
+As can be seen, the average clock cycles were 2 less when the L2 cache was disabled, the maximum was 110 less, and the minimum remained equal. It can be said that at 2 clock cycles difference, the average time taken for the Read operation is roughly equal. This observation holds for all base read and write operations, in these two cache configurations. It also holds true across all memory accesses, even when random addresses are chosen for the operations. The deviation from this pattern occurs when the random addresses are written to register addresses:
+
+| DMA 8-bit write RandomAddress| D&I&L2 Enabled| D&I Enabled - L2 Disabled|
+| :------------- |:-------------:| :-----:|
+| Average       | 63  | 122   |
+| Maximum       | 170 |  206 |
+| Minimum       | 60  |  116  |
+
+As can be seen, there is an almost doubling effect of the time taken to read from the address when the L2 Cache is disabled. This pattern holds true for all random address writing to register addresses.
 
 #Discussion
 
