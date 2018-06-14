@@ -88,7 +88,8 @@ For the written data to random addresses, the time taken is the same between mem
 
 
 # Discussion
-The conclusions that can be drawn are that the 
+The conclusions that can be drawn are that the worst case timing is the only one affected by activating both L1 and L2 caches, vs only L1. Generally speaking, they performed with the same average clock cycle consumption. Only when writing to random register addresses does the L2 being engaged give a significant advantage. Within the L1 cache, the Data section outperforms its neighbouring Instruction section by a factor of 3. The `Xil_IO` library with it's In and Out functions do not provide significant improvement for smaller message sizes over larger ones. Lastly, the Register addresses performed slower than the memory addresses, with one exception. The cause for this could be a simple statistical outlier.
 
+The conclusion for this report could be that the Xil_IO methods for writing and reading could be optimized for the message size, as an 8-bit transmission should be able to be sent in a shorter time period than messages double or quadruple its size.
 
 The intention was to also access flash memory, of which there was a 4kB section present in the processor, however to acces any flash memory, the `XFlash` C object had to be initialized using the `XFlash_Initialize` function. This function is supposed to return an integer, which corresponds to either a successful instantiation, or an error code for diagnostics. The code however simply got stuck on the command, and did not proceed to deliver any diagnostic information. This is therefore something to be implemented in the future.
