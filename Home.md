@@ -28,6 +28,8 @@ Before every test run, all caches were cleared, to remove any prior knowledge. T
 The only thing done in vivado design suite was to add the zynq processor to a block design, run the automate wiring process, and then connect the clock generator to the processor. This was then used to create a HDL-wrapper, for use in the SDK as the bitstream.
 
 # Results
+## Cache Configurations
+### All Enabled vs All Disabled
 The first results to be discussed are the explicit data, showing the progression of timing values after 100 iterations of Read and Write operations.
 
 ![](https://github.com/job-1994/Real_Time_Systems/blob/master/RAM1-Enabled.png)
@@ -38,6 +40,8 @@ This graph is a trend which holds true for all memory/register regions, as long 
 
 The opposite spectrum is shown in the graph below, in which the same memory block was tested, with the same bit size message, however all cache was disabled, effectively forcing the core of the processor straight to address in the entire memory block. As is to be expected, not only does the timings vary a bit more, they are also on average much higher than the previous graph. Another feature worth noting is that the clocks do not improve significantly from the start. This trend again holds true for all memory/register regions in the same cache configuration. 
 ![](https://github.com/job-1994/Real_Time_Systems/blob/master/RAM1-Disabled.png)
+
+### L2 cache
 
 The L2 cache was shown to have little effect on the timings within the processor, for example, the table below shows the average, max and min timings 
 
@@ -59,6 +63,19 @@ As can be seen, the average clock cycles were 2 less when the L2 cache was disab
 | Minimum       | 60  |  116  |
 
 As can be seen, there is an almost doubling effect of the time taken to read from the address when the L2 Cache is disabled. This pattern holds true for all random address writing to register addresses.
+
+### L1 (D,I) Cache
+
+## 8-, 16-, 32-bit messages
+For analysis of these methods, the cache configuration in which all levels are activated were used, as these offer the best timings possible. The size of the message seemed to have little effect on the clock cycles used to complete the operation. Below is a sample of data: 
+
+| DDR Read BaseAddress| 8-bit| 16-bit|32-bit|
+| :------------- |:-------------:| :-----:|:-----:|
+| Average       | 53  | 53  | 47 |
+| Maximum       | 166 | 152 | 144 |
+| Minimum       | 52  | 52  |  46  |
+
+## Memory vs Registers
 
 # Discussion
 
