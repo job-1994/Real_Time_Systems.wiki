@@ -75,7 +75,12 @@ For analysis of these methods, the cache configuration in which all levels are a
 | Maximum       | 166 | 152 | 144 |
 | Minimum       | 52  | 52  |  46  |
 
+Counter intuitively, the 32-bit message transaction operated at the lowest clock cycle count per operation in all three categories. For all the data, this order does not necessarily hold true, however it is noticeable that the values across all message sizes stay within a close range of each other.
+
 ## Memory vs Registers
+Once more, the data used for this analysis is under the cache configuration of all cache engaged. The consensus across the data is that the memory took fewer clock cycles than the register. 
+
+![](https://github.com/job-1994/Real_Time_Systems/blob/master/memvsreg.png)
 
 # Discussion
 
