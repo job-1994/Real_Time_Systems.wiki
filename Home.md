@@ -65,6 +65,8 @@ As can be seen, the average clock cycles were 2 less when the L2 cache was disab
 As can be seen, there is an almost doubling effect of the time taken to read from the address when the L2 Cache is disabled. This pattern holds true for all random address writing to register addresses.
 
 ### L1 (D,I) Cache
+The difference between these 2 caches was the most consistent result of this project. The following pattern is true for all variations of operations, address allocations and address type (memory or register). When the Data cache was enabled, it allowed for a near factor of 3 speedier process, as shown in the figure below:
+![](https://github.com/job-1994/Real_Time_Systems/blob/master/cacheConfig.png)
 
 ## 8-, 16-, 32-bit messages
 For analysis of these methods, the cache configuration in which all levels are activated were used, as these offer the best timings possible. The size of the message seemed to have little effect on the clock cycles used to complete the operation. Below is a sample of data: 
